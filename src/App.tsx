@@ -552,7 +552,7 @@ function AppLayout({
             </div>
           </div>
         </header>
-        <main className="px-4 py-5 pb-24 sm:px-6 lg:px-8 lg:pb-8">{children}</main>
+        <main className="max-w-full overflow-x-hidden px-3 py-4 pb-24 sm:px-6 lg:px-8 lg:pb-8">{children}</main>
         <MobileNav items={allowedRoutes} current={route} navigate={navigate} />
       </div>
     </div>
@@ -568,12 +568,12 @@ function MobileNav({ items, current, navigate }: { items: typeof routes; current
     <>
       {menuOpen && (
         <div className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => setMenuOpen(false)}>
-          <div className="absolute bottom-[76px] left-3 right-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+          <div className="absolute bottom-[76px] left-3 right-3 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="mb-2 flex items-center justify-between px-2">
               <p className="font-bold text-slate-950">Menu CafeFlow</p>
               <button onClick={() => setMenuOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
               {overflow.map((item) => (
                 <button
                   key={item.route}
@@ -655,7 +655,7 @@ function Dashboard({ data, navigate, role }: { data: AppData; navigate: (route: 
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:gap-4 xl:grid-cols-6">
         <StatCard title="Omzet Hari Ini" value={formatCurrency(summary.todaySales)} icon={TrendingUp} tone="green" />
         <StatCard title="Pengeluaran Hari Ini" value={formatCurrency(summary.todayExpenses)} icon={WalletCards} tone="amber" />
         <StatCard title="Estimasi Laba Kotor" value={formatCurrency(summary.todaySales - summary.todayExpenses)} icon={DollarSign} tone="blue" />
@@ -663,7 +663,7 @@ function Dashboard({ data, navigate, role }: { data: AppData; navigate: (route: 
         <StatCard title="Pembelian Minggu Ini" value={formatCurrency(summary.weekPurchases)} icon={ShoppingCart} tone="coffee" />
         <StatCard title="Transaksi Hari Ini" value={`${summary.todayTransactions} transaksi`} icon={ReceiptText} tone="slate" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-[1.45fr_0.85fr]">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-[1.45fr_0.85fr]">
         <Panel title="Tren Penjualan 7 Hari" action="Omzet harian">
           <ChartBox>
             <ResponsiveContainer width="100%" height="100%">
@@ -700,9 +700,9 @@ function Dashboard({ data, navigate, role }: { data: AppData; navigate: (route: 
         </Panel>
       </div>
       <Panel title="Aksi Cepat" action="Aksi utama">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 xl:grid-cols-5">
           {availableActions.map((action) => (
-            <button key={action.label} onClick={() => navigate(action.route)} className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <button key={action.label} onClick={() => navigate(action.route)} className="flex min-h-14 items-center justify-between rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md sm:p-4">
               <span className="flex items-center gap-3 text-sm font-semibold text-slate-700">
                 <action.icon className="text-emerald-500" size={19} /> {action.label}
               </span>
@@ -711,7 +711,7 @@ function Dashboard({ data, navigate, role }: { data: AppData; navigate: (route: 
           ))}
         </div>
       </Panel>
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-3">
         <Panel title="Stok Kritis & Menipis" action="Prioritas gudang">
           <List>
             {critical.map((item) => (
@@ -728,7 +728,7 @@ function Dashboard({ data, navigate, role }: { data: AppData; navigate: (route: 
           />
         </Panel>
       </div>
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-2">
         <Panel title="Pengeluaran Terbaru" action="Aktivitas admin">
           <DataTable
             headers={["Tanggal", "Kategori", "Nominal", "Status"]}
@@ -957,22 +957,24 @@ function Reports({ data, toast }: { data: AppData; toast: (message: string) => v
     <div className="space-y-6">
       <PageHeader title="Laporan Bisnis" subtitle="Ringkasan penjualan, pengeluaran, stok, pembelian, dan estimasi laba rugi sederhana." />
       <Panel title="Filter Laporan" action="Periode laporan">
-        <div className="flex flex-wrap gap-3">
-          <input className="input max-w-48" lang="id" type="date" defaultValue="2026-05-01" aria-label="Tanggal mulai format Indonesia" />
-          <input className="input max-w-48" lang="id" type="date" defaultValue="2026-05-07" aria-label="Tanggal akhir format Indonesia" />
+        <div className="grid grid-cols-1 gap-3 md:flex md:flex-wrap">
+          <input className="input w-full md:max-w-48" lang="id" type="date" defaultValue="2026-05-01" aria-label="Tanggal mulai format Indonesia" />
+          <input className="input w-full md:max-w-48" lang="id" type="date" defaultValue="2026-05-07" aria-label="Tanggal akhir format Indonesia" />
           <Select value={type} onChange={setType} options={["Laporan Penjualan", "Laporan Pengeluaran", "Laporan Stok", "Laporan Pembelian", "Ringkasan Laba Rugi Sederhana"]} />
-          <button onClick={() => toast("Fitur export akan tersedia pada versi pengembangan berikutnya.")} className="btn-secondary"><Download size={17} /> Export PDF</button>
-          <button onClick={() => toast("Fitur export akan tersedia pada versi pengembangan berikutnya.")} className="btn-secondary"><Download size={17} /> Export Excel</button>
+          <div className="grid grid-cols-2 gap-2 md:flex">
+            <button onClick={() => toast("Fitur export akan tersedia pada versi pengembangan berikutnya.")} className="btn-secondary justify-center"><Download size={17} /> PDF</button>
+            <button onClick={() => toast("Fitur export akan tersedia pada versi pengembangan berikutnya.")} className="btn-secondary justify-center"><Download size={17} /> Excel</button>
+          </div>
         </div>
       </Panel>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:gap-4 xl:grid-cols-5">
         <StatCard title="Omzet Hari Ini" value={formatCurrency(summary.todaySales)} icon={TrendingUp} tone="green" />
         <StatCard title="Pengeluaran Hari Ini" value={formatCurrency(summary.todayExpenses)} icon={WalletCards} tone="amber" />
         <StatCard title="Pembelian Minggu Ini" value={formatCurrency(summary.weekPurchases)} icon={ShoppingCart} tone="coffee" />
         <StatCard title="Estimasi Laba Kotor" value={formatCurrency(grossToday)} icon={DollarSign} tone="blue" />
         <StatCard title="Item stok kritis" value={`${summary.criticalStock} item`} icon={AlertTriangle} tone="red" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-[1.3fr_0.9fr]">
         <Panel title={type} action="Grafik">
           <ChartBox>
             <ResponsiveContainer width="100%" height="100%">
@@ -1022,9 +1024,9 @@ function WhatsApp({ data, setData, toast }: PageProps) {
   return (
     <div className="space-y-6">
       <PageHeader title="Integrasi WhatsApp" subtitle="Integrasi WhatsApp pada prototype ini masih berupa simulasi notifikasi." />
-      <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <Panel title="Pengaturan Notifikasi" action="Preview konfigurasi">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <Field label="Nomor owner"><input className="input" defaultValue="+62 812-3456-7890" /></Field>
             <Field label="Nomor manager"><input className="input" defaultValue="+62 813-8821-1122" /></Field>
             <Field label="Jam kirim laporan harian"><input className="input" type="time" defaultValue="21:30" /></Field>
@@ -1034,7 +1036,7 @@ function WhatsApp({ data, setData, toast }: PageProps) {
         <Panel title="WhatsApp Preview Chat" action="Simulasi pesan">
           <div className="mb-4 flex flex-wrap gap-2">
             {Object.keys(templates).map((item) => (
-              <button key={item} onClick={() => setTemplate(item)} className={clsx("rounded-full border px-3 py-1.5 text-sm font-semibold", template === item ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white text-slate-600")}>{item}</button>
+              <button key={item} onClick={() => setTemplate(item)} className={clsx("min-h-10 rounded-full border px-3 py-1.5 text-sm font-semibold", template === item ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white text-slate-600")}>{item}</button>
             ))}
           </div>
           <WhatsAppBubble message={templates[template]} />
@@ -1043,7 +1045,7 @@ function WhatsApp({ data, setData, toast }: PageProps) {
               setData((prev) => ({ ...prev, whatsAppLogs: [{ id: id("W"), time: "2026-05-07 14:55", template, recipient: "Owner", message: templates[template], status: "Simulasi" }, ...prev.whatsAppLogs] }));
               toast("Simulasi pesan WhatsApp berhasil dibuat.");
             }}
-            className="btn-primary mt-4"
+            className="btn-primary mt-4 w-full justify-center sm:w-auto"
           >
             <MessageCircle size={17} /> Kirim Tes WhatsApp
           </button>
@@ -1058,6 +1060,7 @@ function WhatsApp({ data, setData, toast }: PageProps) {
 
 function UsersPage({ data, setData, toast }: PageProps) {
   const [open, setOpen] = useState(false);
+  const [matrixRole, setMatrixRole] = useState<Role>("Owner");
   return (
     <div className="space-y-6">
       <PageHeader title="User & Divisi" subtitle="Kelola akses role untuk owner, kasir, operasional, gudang, dan purchasing." action={<button onClick={() => setOpen(true)} className="btn-primary"><Plus size={17} /> Tambah User</button>} />
@@ -1065,13 +1068,33 @@ function UsersPage({ data, setData, toast }: PageProps) {
         <DataTable headers={["Nama", "Email", "Divisi", "Role", "Status", "Terakhir login"]} rows={data.users.map((user) => [user.name, user.email, user.division, <RoleBadge role={user.role} compact />, <StatusBadge status={user.status} />, user.lastLogin])} />
       </Panel>
       <Panel title="Permission Matrix" action="Hak akses divisi">
-        <DataTable
-          headers={["Halaman", "Owner", "Kasir", "Admin Operasional", "Gudang / Stok", "Purchasing"]}
-          rows={routes.map((route) => [
-            route.label,
-            ...Object.keys(permissions).map((role) => permissions[role as Role].includes(route.route) ? <Check className="text-emerald-500" size={18} /> : <X className="text-slate-300" size={18} />),
-          ])}
-        />
+        <div className="md:hidden">
+          <Field label="Pilih role">
+            <Select value={matrixRole} onChange={(value) => setMatrixRole(value as Role)} options={Object.keys(permissions)} />
+          </Field>
+          <div className="mt-4 space-y-2">
+            {routes.map((item) => {
+              const allowed = permissions[matrixRole].includes(item.route);
+              return (
+                <div key={item.route} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-3">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                    <item.icon size={17} className={allowed ? "text-emerald-500" : "text-slate-300"} /> {item.label}
+                  </span>
+                  {allowed ? <Check className="text-emerald-500" size={18} /> : <X className="text-slate-300" size={18} />}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="hidden md:block">
+          <DataTable
+            headers={["Halaman", "Owner", "Kasir", "Admin Operasional", "Gudang / Stok", "Purchasing"]}
+            rows={routes.map((route) => [
+              route.label,
+              ...Object.keys(permissions).map((role) => permissions[role as Role].includes(route.route) ? <Check className="text-emerald-500" size={18} /> : <X className="text-slate-300" size={18} />),
+            ])}
+          />
+        </div>
       </Panel>
       <Modal title="Tambah User" open={open} onClose={() => setOpen(false)}>
         <UserForm onSubmit={(user) => {
@@ -1088,7 +1111,7 @@ function SettingsPage({ toast }: { toast: (message: string) => void }) {
   return (
     <div className="space-y-6">
       <PageHeader title="Pengaturan" subtitle="Pengaturan dasar cafe, kategori, notifikasi, dan branding sederhana." />
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid min-w-0 gap-4 md:gap-6 xl:grid-cols-2">
         <Panel title="Profil Cafe" action="Bisa disesuaikan">
           <div className="grid gap-4">
             <Field label="Nama cafe"><input className="input" defaultValue="CafeFlow Coffee House" /></Field>
@@ -1112,7 +1135,7 @@ function SettingsPage({ toast }: { toast: (message: string) => void }) {
         <Panel title="Kategori Stok" action="Contoh data"><TagList items={stockCategories} /></Panel>
         <Panel title="Pengaturan Notifikasi" action="Pengaturan notifikasi">
           <div className="space-y-3"><Toggle label="Laporan harian ke owner" /><Toggle label="Alert stok kritis" /><Toggle label="Reminder closing kasir" /></div>
-          <button onClick={() => toast("Pengaturan demo berhasil disimpan.")} className="btn-primary mt-5">Simpan Pengaturan</button>
+          <button onClick={() => toast("Pengaturan demo berhasil disimpan.")} className="btn-primary mt-5 w-full justify-center sm:w-auto">Simpan Pengaturan</button>
         </Panel>
       </div>
     </div>
@@ -1244,9 +1267,9 @@ function useSummary(data: AppData) {
 function CrudPage({ title, subtitle, button, secondaryButton, onAdd, onSecondary, filters, stats, children }: { title: string; subtitle: string; button: string; secondaryButton?: string; onAdd: () => void; onSecondary?: () => void; filters: ReactNode; stats: [string, string, typeof Home][]; children: ReactNode }) {
   return (
     <div className="space-y-6">
-      <PageHeader title={title} subtitle={subtitle} action={<div className="flex gap-2">{secondaryButton && <button onClick={onSecondary} className="btn-secondary"><Plus size={17} /> {secondaryButton}</button>}<button onClick={onAdd} className="btn-primary"><Plus size={17} /> {button}</button></div>} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(([title, value, Icon]) => <StatCard key={title} title={title} value={value} icon={Icon} tone="green" />)}</div>
-      <Panel title="Filter Data" action="Pencarian cepat"><div className="flex flex-wrap gap-3">{filters}</div></Panel>
+      <PageHeader title={title} subtitle={subtitle} action={<div className="grid w-full grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:w-auto">{secondaryButton && <button onClick={onSecondary} className="btn-secondary justify-center"><Plus size={17} /> {secondaryButton}</button>}<button onClick={onAdd} className="btn-primary justify-center"><Plus size={17} /> {button}</button></div>} />
+      <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:gap-4 xl:grid-cols-4">{stats.map(([title, value, Icon]) => <StatCard key={title} title={title} value={value} icon={Icon} tone="green" />)}</div>
+      <Panel title="Filter Data" action="Pencarian cepat"><div className="grid grid-cols-1 gap-3 md:flex md:flex-wrap">{filters}</div></Panel>
       <Panel title="Tabel Data" action="Data demo">{children}</Panel>
     </div>
   );
@@ -1254,9 +1277,9 @@ function CrudPage({ title, subtitle, button, secondaryButton, onAdd, onSecondary
 
 function PageHeader({ title, subtitle, action }: { title: string; subtitle: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
-      <div>
-        <h2 className="text-2xl font-bold text-slate-950">{title}</h2>
+    <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 md:flex-row md:items-center">
+      <div className="min-w-0">
+        <h2 className="text-xl font-bold text-slate-950 sm:text-2xl">{title}</h2>
         <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-500">{subtitle}</p>
       </div>
       {action}
@@ -1274,21 +1297,21 @@ function StatCard({ title, value, icon: Icon, tone }: { title: string; value: st
     slate: "bg-slate-100 text-slate-600",
   };
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-slate-500">{title}</p>
         <div className={clsx("rounded-lg p-2", tones[tone])}><Icon size={18} /></div>
       </div>
-      <p className="text-2xl font-bold tracking-tight text-slate-950">{value}</p>
+      <p className="break-words text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">{value}</p>
     </div>
   );
 }
 
 function Panel({ title, action, children }: { title: string; action?: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <h3 className="font-bold text-slate-950">{title}</h3>
+    <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+      <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
+        <h3 className="min-w-0 font-bold text-slate-950">{title}</h3>
         {action && <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">{action}</span>}
       </div>
       {children}
@@ -1297,12 +1320,42 @@ function Panel({ title, action, children }: { title: string; action?: string; ch
 }
 
 function ChartBox({ children }: { children: ReactNode }) {
-  return <div className="h-72 min-w-0">{children}</div>;
+  return <div className="h-56 min-w-0 max-w-full sm:h-64 lg:h-72">{children}</div>;
 }
 
 function DataTable({ headers, rows }: { headers: ReactNode[]; rows: ReactNode[][] }) {
+  const valueHeaders = ["Total", "Nominal", "Status"];
+  const valueIndex = headers.findIndex((header) => typeof header === "string" && valueHeaders.includes(header));
+  const safeValueIndex = valueIndex >= 0 ? valueIndex : Math.min(1, headers.length - 1);
+  const metaIndexes = headers.map((_, index) => index).filter((index) => index !== 0 && index !== safeValueIndex);
+
   return (
-    <div className="overflow-x-auto">
+    <>
+      <div className="space-y-3 md:hidden">
+        {rows.map((row, rowIndex) => (
+          <div key={rowIndex} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase text-slate-400">{headers[0]}</p>
+                <div className="mt-1 break-words text-sm font-bold text-slate-950">{row[0]}</div>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-xs font-semibold uppercase text-slate-400">{headers[safeValueIndex]}</p>
+                <div className="mt-1 text-sm font-bold text-slate-900">{row[safeValueIndex]}</div>
+              </div>
+            </div>
+            <div className="mt-3 grid gap-2">
+              {metaIndexes.map((index) => (
+                <div key={index} className="flex items-start justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
+                  <span className="shrink-0 text-xs font-semibold text-slate-500">{headers[index]}</span>
+                  <span className="min-w-0 break-words text-right text-xs font-medium text-slate-700">{row[index]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="hidden overflow-x-auto md:block">
       <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left text-sm">
         <thead>
           <tr>{headers.map((header, index) => <th key={index} className="border-b border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-slate-600 first:rounded-l-lg last:rounded-r-lg">{header}</th>)}</tr>
@@ -1315,20 +1368,23 @@ function DataTable({ headers, rows }: { headers: ReactNode[]; rows: ReactNode[][
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   );
 }
 
 function Modal({ title, open, onClose, children }: { title: string; open: boolean; onClose: () => void; children: ReactNode }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:rounded-2xl">
-        <div className="mb-5 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 backdrop-blur-sm md:items-center md:p-4">
+      <div className="flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden border border-slate-200 bg-white shadow-2xl md:h-auto md:max-h-[92vh] md:rounded-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-4 py-4 md:px-5">
           <h3 className="text-xl font-bold text-slate-950">{title}</h3>
-          <button onClick={onClose} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={20} /></button>
+          <button onClick={onClose} className="min-h-11 min-w-11 rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        {children}
+        <div className="flex-1 overflow-y-auto px-4 py-4 md:px-5">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -1336,9 +1392,9 @@ function Modal({ title, open, onClose, children }: { title: string; open: boolea
 
 function FormGrid({ children, onSubmit }: { children: ReactNode; onSubmit: () => void }) {
   return (
-    <form onSubmit={(event: FormEvent) => { event.preventDefault(); onSubmit(); }} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={(event: FormEvent) => { event.preventDefault(); onSubmit(); }} className="grid gap-4 md:grid-cols-2">
       {children}
-      <div className="sm:col-span-2"><button className="btn-primary w-full justify-center">Simpan Data</button></div>
+      <div className="sticky bottom-0 -mx-4 bg-white pb-1 pt-3 md:static md:col-span-2 md:mx-0 md:p-0"><button className="btn-primary w-full justify-center">Simpan Data</button></div>
     </form>
   );
 }
@@ -1348,11 +1404,11 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function SearchInput({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
-  return <div className="flex min-w-64 flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><Search size={17} className="text-slate-400" /><input className="w-full outline-none" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} /></div>;
+  return <div className="flex min-h-11 w-full min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm md:min-w-64"><Search size={17} className="text-slate-400" /><input className="w-full min-w-0 outline-none" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} /></div>;
 }
 
 function Select({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: string[] }) {
-  return <select className="input min-w-44" value={value} onChange={(e) => onChange(e.target.value)}>{options.map((item) => <option key={item}>{item}</option>)}</select>;
+  return <select className="input w-full min-w-0 md:min-w-44" value={value} onChange={(e) => onChange(e.target.value)}>{options.map((item) => <option key={item}>{item}</option>)}</select>;
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -1361,7 +1417,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 function RoleBadge({ role, compact }: { role: Role; compact?: boolean }) {
-  return <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200"><ShieldCheck size={compact ? 13 : 15} /> {role}</span>;
+  return <span className="inline-flex max-w-[140px] items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 sm:max-w-none sm:px-3"><ShieldCheck size={compact ? 13 : 15} className="shrink-0" /> <span className="truncate">{role}</span></span>;
 }
 
 function Logo() {
@@ -1369,7 +1425,7 @@ function Logo() {
 }
 
 function Row({ title, detail, right }: { title: string; detail: string; right: ReactNode }) {
-  return <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-100 bg-white p-3"><div><p className="font-semibold text-slate-800">{title}</p><p className="mt-0.5 text-xs text-slate-500">{detail}</p></div><div className="shrink-0 text-right text-sm font-bold text-slate-800">{right}</div></div>;
+  return <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-slate-100 bg-white p-3"><div className="min-w-0"><p className="break-words font-semibold text-slate-800">{title}</p><p className="mt-0.5 break-words text-xs text-slate-500">{detail}</p></div><div className="shrink-0 text-right text-sm font-bold text-slate-800">{right}</div></div>;
 }
 
 function List({ children }: { children: ReactNode }) {
@@ -1378,9 +1434,9 @@ function List({ children }: { children: ReactNode }) {
 
 function WhatsAppBubble({ message }: { message: string }) {
   return (
-    <div className="rounded-xl border border-emerald-100 bg-[#e8fff1] p-4">
+    <div className="max-w-full rounded-xl border border-emerald-100 bg-[#e8fff1] p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2 text-sm font-bold text-emerald-800"><MessageCircle size={18} /> CafeFlow Bot</div>
-      <div className="max-w-md rounded-lg bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm whitespace-pre-line">{message}</div>
+      <div className="max-w-full whitespace-pre-line rounded-lg bg-white p-3 text-sm leading-6 text-slate-700 shadow-sm sm:max-w-md sm:p-4">{message}</div>
     </div>
   );
 }
